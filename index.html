@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style> body { margin: 0; } </style>
+  <script src="//cdn.jsdelivr.net/npm/globe.gl"></script>
+</head>
+<body>
+  <div id="globeViz"></div>
+  <script type="module">
+    import * as THREE from 'https://esm.sh/three';
+
+    const world = new Globe(document.getElementById('globeViz'), { animateIn: false })
+      .globeImageUrl('//cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg')
+      .bumpImageUrl('//cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png')
+      .backgroundColor('black')
+      .showAtmosphere(true)
+      .atmosphereColor('lightblue')
+      .atmosphereAltitude(0.1);
+
+    world.controls().autoRotate = true;
+    world.controls().autoRotateSpeed = 0.35;
+  </script>
+</body>
+</html>
